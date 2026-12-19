@@ -269,14 +269,6 @@ section{padding:0 var(--pad);scroll-margin-top:var(--bar)}
   background:var(--paper);display:grid;
   grid-template-columns:34px 1fr;gap:0;
 }
-/* на телефоне строка складывается в три этажа, иначе пояснение
-   попадает в узкую колонку с номером и текст плывёт */
-@media (max-width:759px){
-  .row .tag{grid-column:1;grid-row:1;border-right:0;padding-right:0}
-  .row .what{grid-column:2;grid-row:1;border-right:0}
-  .row .test{grid-column:1 / -1;padding-top:0}
-  .row .cost{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
-}
 @media (min-width:760px){.row{grid-template-columns:38px 190px 1fr 210px}}
 .row>*{padding:15px 16px}
 .row .tag{
@@ -290,6 +282,14 @@ section{padding:0 var(--pad);scroll-margin-top:var(--bar)}
   text-transform:uppercase;border-left:1px solid var(--line);
 }
 .row .cost b{color:var(--blue);font-weight:700}
+/* на телефоне строка складывается в три этажа, иначе пояснение
+   попадает в узкую колонку с номером и текст плывёт */
+@media (max-width:759px){
+  .row .tag{grid-column:1;grid-row:1;border-right:0;padding-right:0}
+  .row .what{grid-column:2;grid-row:1;border-right:0}
+  .row .test{grid-column:1 / -1;padding-top:0}
+  .row .cost{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
+}
 .rule{
   margin:18px 0 0;padding:14px 16px;border:1px solid var(--blue);
   background:var(--blue-soft);font-size:15px;line-height:1.45;max-width:72ch;
