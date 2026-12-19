@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olga Busygina — фото, видео и арт-дирекшн</title>
+<meta name="description" content="Концептуальный AI-креатор. Фотографии и видео для брендов одежды, украшений и аксессуаров: кампании, эдиториалы, лукбуки, предметная съёмка.">
+<link rel="canonical" href="https://boos.news/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Olga Busygina — фото, видео и арт-дирекшн">
+<meta property="og:description" content="Концептуальный AI-креатор. Кампании, эдиториалы, лукбуки и предметная съёмка для брендов.">
+<meta property="og:image" content="https://boos.news/media/web/jjaleks-01.jpg">
+<meta property="og:url" content="https://boos.news/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%23fff%22/><rect x=%2218%22 y=%2214%22 width=%2228%22 height=%2236%22 fill=%22%231b2fff%22/></svg>">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+/* ============================================================
+   boos_news — portfolio system shell
+   paper white · electric blue · terminal chrome around
+   untouched imagery. Chrome is mono + blue; pictures are left alone.
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --ground:#eef0f6;
+  --ink:#0a0b10;
+  --ink-2:#565a6b;
+  --line:#c9cdde;
+  --blue:#1b2fff;
+  --blue-soft:#e3e6ff;
+  --alert:#ff3d20;
+  --caret:#ffc400;   /* the blinking block after the name */
+  --shell:#ffffff;
+
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+
+  --bar:34px;
+  --pad:clamp(16px,4vw,56px);
+  --fs-mono:11px;
+}
+
+/* this page commits to one look: paper white and electric blue, in every theme.
+   every colour above is painted explicitly, so a dark host never shows through */
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-variation-settings:"wdth" 100;
+  -webkit-font-smoothing:antialiased;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- language switching ---------- */
+html[data-lang="en"] [data-l="ru"],
+html[data-lang="ru"] [data-l="en"]{display:none}
+
+/* ---------- status bar ---------- */
+.statusbar{
+  position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;
+  display:flex;align-items:center;gap:18px;
+  padding:0 var(--pad);
+  background:var(--shell);
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:var(--fs-mono);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.statusbar b{color:var(--ink);font-weight:500;letter-spacing:.14em}
+.rec{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.rec i{width:7px;height:7px;border-radius:50%;background:var(--alert);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.sb-spacer{margin-left:auto}
+.sb-dim{color:var(--ink-2)}
+.sb-hide{display:none}
+@media (min-width:860px){.sb-hide{display:inline}}
+
+.langswitch{display:flex;gap:0;border:1px solid var(--line)}
+.langswitch button{
+  font:inherit;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--ink-2);border:0;
+  padding:4px 8px;cursor:pointer;
+}
+.langswitch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.langswitch button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+
+/* ---------- page frame ---------- */
+main{padding-top:var(--bar);background:var(--paper)}
+section{padding:0 var(--pad);scroll-margin-top:var(--bar)}
+.route{
+  display:flex;align-items:baseline;gap:14px;
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blue);
+  padding:56px 0 20px;
+  border-top:1px solid var(--line);
+  margin-top:0;
+}
+.route .slash{color:var(--ink-2)}
+.route span[data-l]:not(.note){font-size:14px;letter-spacing:.1em;font-weight:500}
+.route .slash{font-size:14px}
+.route .note{margin-left:auto;color:var(--ink-2);text-align:right;letter-spacing:.06em}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(40px,7vw,86px);padding-bottom:clamp(36px,5vw,64px)}
+.eyebrow{
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:22px;
+}
+.name{
+  margin:0;
+  font-size:clamp(40px,10.5vw,150px);
+  line-height:.84;
+  font-weight:800;
+  font-variation-settings:"wdth" 112;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+.caret{
+  display:inline-block;width:.42em;height:.76em;margin-left:.12em;
+  background:var(--caret);vertical-align:baseline;
+  animation:blink 1.1s steps(1) infinite;
+}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.lead{
+  margin:34px 0 0;max-width:62ch;
+  font-size:clamp(17px,2.1vw,25px);line-height:1.34;
+  font-weight:400;text-wrap:pretty;
+}
+.lead em{font-style:normal;background:var(--blue-soft);box-shadow:0 0 0 4px var(--blue-soft)}
+
+.facts{
+  display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:clamp(34px,5vw,60px);
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+}
+.fact{background:var(--paper);padding:16px 18px 20px}
+.fact dt{
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:9px;
+}
+.fact dd{margin:0;font-size:15px;line-height:1.35}
+
+/* ---------- films ---------- */
+.films{
+  display:grid;gap:clamp(14px,2vw,26px);
+  grid-template-columns:repeat(2,1fr);
+  padding-bottom:10px;
+}
+@media (min-width:720px){.films{grid-template-columns:repeat(3,1fr)}}
+.film{position:relative;margin:0;cursor:crosshair}
+.film .frame{
+  position:relative;background:var(--ground) center/cover no-repeat;
+  aspect-ratio:9/16;overflow:hidden;
+}
+.film video{width:100%;height:100%;object-fit:cover}
+.film .frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 0 var(--blue);transition:box-shadow .16s;
+}
+.film:hover .frame::after,.film:focus-within .frame::after{box-shadow:inset 0 0 0 3px var(--blue)}
+
+/* на телефоне ролики не играют сами, поэтому нужен знак, что это видео */
+@media (pointer: coarse){
+  .film .frame::before{
+    content:"";position:absolute;z-index:2;left:50%;top:50%;
+    width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+    background:rgba(10,11,16,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/22px no-repeat;
+    pointer-events:none;
+  }
+  .film.playing .frame::before{display:none}
+}
+.film .meta{
+  display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-2);padding:9px 0 0;
+}
+.film .brand{color:var(--ink);font-weight:700;letter-spacing:.1em}
+.film .chip{
+  border:1px solid var(--blue);color:var(--blue);
+  padding:1px 5px;font-size:9px;letter-spacing:.14em;
+}
+.film .chip.client{background:var(--blue);color:#fff}
+
+/* the commissioned film leads the section, wide and cinematic */
+.film.featured{margin-bottom:clamp(26px,3.4vw,44px)}
+.film.featured .frame{aspect-ratio:3/2}
+.film.featured .brand{font-size:13px}
+.film .tc{margin-left:auto;font-variant-numeric:tabular-nums}
+.film .spec{
+  position:absolute;left:0;bottom:0;padding:6px 8px;
+  background:var(--blue);color:#fff;
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  opacity:0;transform:translateY(4px);transition:.16s;
+}
+.film:hover .spec,.film:focus-within .spec{opacity:1;transform:none}
+.film button.open{
+  position:absolute;inset:0;width:100%;height:100%;
+  background:transparent;border:0;cursor:crosshair;
+  font-family:var(--mono);font-size:0;color:transparent;
+}
+.film button.open:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+
+/* ---------- stills: justified rows, every row the full width ---------- */
+.stills{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;
+  padding-bottom:10px;
+}
+.still{
+  /* sized by js into justified rows; these defaults stand on their own
+     so the gallery is never invisible if that script does not run */
+  margin:0;position:relative;overflow:hidden;
+  flex:0 1 auto;width:clamp(150px,23%,320px);max-width:100%;
+  background:var(--ground);
+}
+.still img{width:100%;height:100%;object-fit:cover;display:block}
+.still figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;
+  padding:8px 9px;
+  background:linear-gradient(to top, rgba(8,9,14,.82), rgba(8,9,14,0));
+  color:#fff;
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;
+  opacity:0;transition:opacity .16s;
+}
+.still:hover figcaption,.still:focus-within figcaption{opacity:1}
+@media (pointer:coarse){.still figcaption{opacity:1}}
+.still figcaption .id{font-weight:700}
+.still figcaption .chip{
+  border:1px solid #fff;padding:0 4px;font-size:9px;letter-spacing:.12em;
+}
+/* the caption sits on a dark scrim in both themes, so these two colours are fixed */
+.still figcaption .chip.client{background:#fff;color:#0b0c12;font-weight:700}
+.still figcaption .genre{opacity:.75}
+.still figcaption .line{width:100%;opacity:.8}
+
+/* ---------- clients ---------- */
+.clients{
+  display:flex;flex-wrap:wrap;gap:0 0;
+  border-left:1px solid var(--line);border-top:1px solid var(--line);
+  padding:0;margin:0;list-style:none;
+}
+.clients li{
+  flex:1 1 230px;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 20px 22px;
+  font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.clients li span{font-size:11px;font-weight:400}
+.clients li span{color:var(--ink-2);margin-right:8px}
+
+/* ---------- protocol (A/B/C) ---------- */
+.protocol{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.row{
+  background:var(--paper);display:grid;
+  grid-template-columns:34px 1fr;gap:0;
+}
+/* на телефоне строка складывается в три этажа, иначе пояснение
+   попадает в узкую колонку с номером и текст плывёт */
+@media (max-width:759px){
+  .row .tag{grid-column:1;grid-row:1;border-right:0;padding-right:0}
+  .row .what{grid-column:2;grid-row:1;border-right:0}
+  .row .test{grid-column:1 / -1;padding-top:0}
+  .row .cost{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line)}
+}
+@media (min-width:760px){.row{grid-template-columns:38px 190px 1fr 210px}}
+.row>*{padding:15px 16px}
+.row .tag{
+  font-family:var(--mono);font-weight:700;color:var(--blue);
+  border-right:1px solid var(--line);
+}
+.row .what{font-weight:700;font-size:15px;border-right:1px solid var(--line)}
+.row .test{font-size:14px;line-height:1.4;color:var(--ink-2)}
+.row .cost{
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.08em;
+  text-transform:uppercase;border-left:1px solid var(--line);
+}
+.row .cost b{color:var(--blue);font-weight:700}
+.rule{
+  margin:18px 0 0;padding:14px 16px;border:1px solid var(--blue);
+  background:var(--blue-soft);font-size:15px;line-height:1.45;max-width:72ch;
+}
+.rule code{font-family:var(--mono);font-size:13px;background:var(--paper);padding:1px 5px}
+
+/* ---------- rates: what it costs and what is inside it ---------- */
+.services{
+  display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);
+}
+.service{background:var(--paper);padding:18px 18px 20px}
+.service.total{background:var(--blue-soft)}
+.service-head{
+  display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.service-name{font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.01em}
+.service-price{
+  margin-left:auto;display:flex;gap:12px;align-items:baseline;
+  font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.service-price b{font-size:clamp(15px,1.7vw,19px);font-weight:700;color:var(--blue)}
+.service-price .usd{font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.service-inc{
+  margin:0;padding:0;list-style:none;
+  display:grid;gap:5px;max-width:78ch;
+}
+.service-inc li{
+  position:relative;padding-left:18px;font-size:14px;line-height:1.45;
+}
+.service-inc li::before{
+  content:"";position:absolute;left:0;top:.52em;
+  width:7px;height:1px;background:var(--blue);
+}
+.fxnote{
+  margin:18px 0 0;max-width:76ch;
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink-2);
+}
+.fxnote b{color:var(--ink);font-weight:700}
+.langlink{
+  font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;
+  border-bottom:1px solid var(--blue);
+}
+.langlink:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:clamp(60px,9vw,120px)}
+.contact-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:end}
+.bigline{
+  font-size:clamp(26px,5.5vw,64px);line-height:.95;font-weight:800;
+  font-variation-settings:"wdth" 108;letter-spacing:-.015em;text-transform:uppercase;margin:0;
+}
+.bigline a{text-decoration:none;border-bottom:4px solid var(--blue)}
+.bigline a:hover{color:var(--blue)}
+.channels{display:grid;gap:14px}
+.ch-label{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:5px;
+}
+.mailline{
+  margin:0;font-family:var(--mono);font-size:clamp(13px,1.5vw,17px);
+  letter-spacing:.02em;
+}
+.mailline a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.mailline a:hover{color:var(--blue);border-color:var(--blue)}
+.contact-note{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink-2)}
+.contact-note b{color:var(--ink);font-weight:500}
+
+footer{
+  border-top:1px solid var(--line);padding:14px var(--pad);
+  display:flex;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-2);background:var(--shell);
+}
+footer .sp{margin-left:auto}
+footer .disclaimer{flex:1 1 320px;max-width:62ch;line-height:1.6;text-transform:none;letter-spacing:.04em}
+footer .legal{font-size:9px;opacity:.75}
+
+/* ---------- lightbox ---------- */
+dialog.lb{
+  border:0;padding:0;background:transparent;max-width:none;max-height:none;
+  width:100%;height:100%;
+}
+dialog.lb::backdrop{background:rgba(6,7,11,.92)}
+.lb-inner{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;padding:var(--bar) 12px 12px;
+}
+.lb-inner video{max-height:78vh;max-width:min(100%,44vh*0.5625+44vh);background:#000}
+.lb-bar{
+  display:flex;gap:16px;align-items:center;width:100%;max-width:900px;
+  font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.1em;
+  text-transform:uppercase;color:#fff;
+}
+.lb-bar b{font-weight:700}
+.lb-bar button{
+  margin-left:auto;background:var(--blue);color:#fff;border:0;
+  font:inherit;letter-spacing:.1em;padding:7px 12px;cursor:pointer;
+}
+.lb-bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="statusbar">
+  <b>boos_news</b>
+  <span class="rec"><i></i>sys:ok</span>
+  <span class="sb-dim sb-hide" id="coords">x000 y000</span>
+  <span class="sb-spacer sb-dim sb-hide" data-l="en">art direction · stills and video</span>
+  <span class="sb-spacer sb-dim sb-hide" data-l="ru">арт-дирекшн · фото и видео</span>
+  <span class="sb-dim" id="clock">00:00:00</span>
+  <div class="langswitch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">en</button>
+    <button type="button" data-set-lang="ru" aria-pressed="false">ru</button>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="eyebrow">
+      <span data-l="en">stills · video · art direction · ai</span>
+      <span data-l="ru">фото · видео · арт-дирекшн · ai</span>
+    </div>
+
+    <h1 class="name">
+      <span data-l="en">Olga<br>Busygina</span>
+      <span data-l="ru">Ольга<br>Бусыгина</span><span class="caret" aria-hidden="true"></span>
+    </h1>
+
+    <p class="lead">
+      <span data-l="en">I am a conceptual AI creator. <em>I think up and make visuals for
+        brands</em>: campaigns, editorials, lookbooks, still life. Before that, seven years as
+        a stylist and producer on set.</span>
+      <span data-l="ru">Я концептуальный AI-креатор. <em>Придумываю и создаю визуал для
+        брендов</em>: кампании, эдиториалы, лукбуки, предметную съёмку. До этого семь лет
+        работала стилистом и продюсером на съёмках.</span>
+    </p>
+
+    <dl class="facts">
+      <div class="fact">
+        <dt data-l="en">what you get</dt><dt data-l="ru">что продаю</dt>
+        <dd data-l="en">First I study the brand in detail. Then I build the concept, work out the
+          visual and the story, and hand over finished photographs and videos.</dd>
+        <dd data-l="ru">Сначала подробно изучаю бренд. Дальше создаю концепцию, продумываю
+          визуал и историю, и отдаю готовые фотографии и видео.</dd>
+      </div>
+      <div class="fact">
+        <dt data-l="en">who it's for</dt><dt data-l="ru">для кого</dt>
+        <dd data-l="en">Independent designer brands, concept stores, jewellery and lingerie
+          labels, local designers, independent musicians.</dd>
+        <dd data-l="ru">Независимые дизайнерские бренды, концепт-сторы, ювелирные и бельевые
+          марки, локальные дизайнеры, независимые музыканты.</dd>
+      </div>
+      <div class="fact">
+        <dt data-l="en">what it is for</dt><dt data-l="ru">зачем это нужно</dt>
+        <dd data-l="en">To get frames you cannot shoot on set: another country, an impossible
+          scene, difficult light. No studio, no crew, no logistics.</dd>
+        <dd data-l="ru">Чтобы получить кадры, которые не снять на площадке: другая страна,
+          невозможная сцена, сложный свет. Без студии, команды и логистики.</dd>
+      </div>
+      <div class="fact">
+        <dt data-l="en">where you use it</dt><dt data-l="ru">куда это идёт</dt>
+        <dd data-l="en">Instagram and social, paid ads, the site and product pages, lookbooks,
+          banners and video for the store itself: from a phone screen to a shop window and a
+          big screen in the hall.</dd>
+        <dd data-l="ru">Инстаграм и соцсети, реклама, сайт и карточки товара, лукбуки, баннеры и
+          видео для самого магазина: от экрана телефона до витрины и большого экрана в зале.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ FILMS ============ -->
+  <section id="films">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">video</span><span data-l="ru">видео</span>
+      <span class="note" data-l="en">click any video for sound</span>
+      <span class="note" data-l="ru">клик по любому ролику включает звук</span>
+    </div>
+
+    <figure class="film featured">
+      <div class="frame" id="featframe" style="background-image:url('media/web/yuliawave.jpg')">
+        <video id="featvideo" poster="media/web/yuliawave.jpg"
+               muted loop playsinline autoplay preload="metadata"></video>
+        <span class="spec">1080×720 · 24 fps</span>
+        <button class="open" type="button" data-i="0">YULIAWAVE</button>
+      </div>
+      <figcaption class="meta">
+        <span class="brand">YULIAWAVE</span>
+        <span class="chip client">client</span>
+        <span class="tc">0:24</span>
+      </figcaption>
+    </figure>
+
+    <div class="films" id="filmgrid"></div>
+  </section>
+
+  <!-- ============ STILLS ============ -->
+  <section id="stills">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">stills</span><span data-l="ru">кадры</span>
+      <span class="note" data-l="en">campaign · editorial · lookbook · still life · jewellery · lingerie</span>
+      <span class="note" data-l="ru">кампания · эдиториал · лукбук · предметка · украшения · бельё</span>
+    </div>
+    <div class="stills" id="stillgrid"></div>
+  </section>
+
+  <!-- ============ CLIENTS ============ -->
+  <section id="clients">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">clients</span><span data-l="ru">клиенты</span>
+                </div>
+    <ul class="clients" id="clientlist"></ul>
+  </section>
+
+  <!-- ============ PROTOCOL ============ -->
+  <section id="process">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">revisions</span><span data-l="ru">правки</span>
+                </div>
+
+    <div class="protocol">
+      <div class="row">
+        <div class="tag">1</div>
+        <div class="what"><span data-l="en">If the mistake is mine</span><span data-l="ru">Если ошибка на моей стороне</span></div>
+        <div class="test">
+          <span data-l="en">There is a point in the approved spec that the result does not match.</span>
+          <span data-l="ru">В утверждённом ТЗ есть пункт, которому результат не соответствует.</span>
+        </div>
+        <div class="cost"><b data-l="en">i fix it free</b><b data-l="ru">исправляю бесплатно</b>
+          <span data-l="en"> · not a round</span><span data-l="ru"> · кругом не считается</span></div>
+      </div>
+      <div class="row">
+        <div class="tag">2</div>
+        <div class="what"><span data-l="en">You want it differently</span><span data-l="ru">Хочется иначе</span></div>
+        <div class="test">
+          <span data-l="en">The spec is met, but you want to change a detail: the angle, the pose, the hair, a gesture. The shot stays the same, the detail inside it changes.</span>
+          <span data-l="ru">ТЗ выполнено, но хочется поменять деталь: ракурс, позу, причёску, жест. Кадр остаётся тем же, меняется деталь внутри него.</span>
+        </div>
+        <div class="cost"><b data-l="en">1 round</b><b data-l="ru">1 круг</b>
+          <span data-l="en"> · included</span><span data-l="ru"> · входит</span></div>
+      </div>
+      <div class="row">
+        <div class="tag">3</div>
+        <div class="what"><span data-l="en">A new idea</span><span data-l="ru">Появилась новая идея</span></div>
+        <div class="test">
+          <span data-l="en">It was not in the spec, it is something new.</span>
+          <span data-l="ru">В ТЗ этого не было, это что-то новое.</span>
+        </div>
+        <div class="cost"><b data-l="en">quoted</b><b data-l="ru">считаю по прайсу</b>
+          <span data-l="en"> · new work</span><span data-l="ru"> · новая работа</span></div>
+      </div>
+    </div>
+
+    <p class="rule">
+      <span data-l="en"><b>One round</b> (point 2) is a single list of notes sent in one message.
+        Fifteen points in one message count as <code>1 round</code>, two messages a day apart are
+        <code>2 rounds</code>. <b>Two rounds are included in every service in the price
+        list.</b></span>
+      <span data-l="ru"><b>Один круг</b> (пункт 2) это один список замечаний, присланный одним
+        сообщением. Пятнадцать пунктов в одном сообщении считаются как <code>1 круг</code>,
+        два сообщения с разницей в день это <code>2 круга</code>.
+        <b>Два круга входят в каждую услугу из прайса.</b></span>
+    </p>
+  </section>
+
+  <!-- ============ RATES ============ -->
+  <section id="rates">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">rates</span><span data-l="ru">цены</span>
+      <span class="note" data-l="en">usd · from a filled brief and a prepayment</span>
+      <span class="note" data-l="ru">рубли · по заполненному брифу и предоплате</span>
+    </div>
+
+    <div class="services" id="servicelist"></div>
+
+    <p class="fxnote">
+      <span data-l="en">Prices are in US dollars for international projects.
+        Russian clients see the rouble price list
+        on the <button type="button" class="langlink" data-set-lang="ru">Russian version</button>
+        of this page.</span>
+      <span data-l="ru">Цены в рублях для российских клиентов. Для зарубежных проектов цены
+        в долларах, они на <button type="button" class="langlink" data-set-lang="en">английской
+        версии страницы</button>.</span>
+    </p>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="route">
+      <span class="slash">/</span><span data-l="en">contact</span><span data-l="ru">контакты</span>
+      <span class="note" data-l="en">more work on instagram</span>
+      <span class="note" data-l="ru">больше работ в инстаграме</span>
+    </div>
+    <div class="contact-grid">
+      <div class="channels">
+        <p class="bigline">
+          <span class="ch-label">instagram</span>
+          <a href="https://instagram.com/boos_news" target="_blank" rel="noopener">@boos_news</a>
+        </p>
+        <p class="mailline">
+          <span class="ch-label">telegram</span>
+          <a href="https://t.me/olga_boos" target="_blank" rel="noopener">@olga_boos</a>
+        </p>
+        <p class="mailline">
+          <span class="ch-label" data-l="en">email</span><span class="ch-label" data-l="ru">почта</span>
+          <a href="mailto:olgabusygina.2703@gmail.com">olgabusygina.2703@gmail.com</a>
+        </p>
+      </div>
+      <p class="contact-note">
+        <span data-l="en">I work remotely, with brands in Russia and abroad.<br>
+          Write on any messenger or by email: the piece or the collection, the deadline, and where
+          the material will run. Attach references if you have them. I will send my brief back,
+          and we agree the spec, the schedule and the quote from it.</span>
+        <span data-l="ru">Работаю удалённо, с российскими и зарубежными брендами.<br>
+          Напишите в удобный мессенджер или на почту: что за вещь или коллекция, в какие сроки
+          нужны материалы и для какой площадки. Референсы, если есть, приложите сразу.
+          В ответ пришлю бриф, на его основе согласуем ТЗ, сроки и смету.</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 boos_news</span>
+  <span data-l="en">olga busygina · art direction</span>
+  <span data-l="ru">ольга бусыгина · арт-дирекшн</span>
+  <span class="disclaimer" data-l="en">work marked spec is self-initiated. brand names and
+    marks belong to their owners and imply no commission or endorsement.</span>
+  <span class="disclaimer legal" data-l="ru">instagram принадлежит компании meta, деятельность
+    которой признана экстремистской и запрещена на территории российской федерации.</span>
+  <span class="disclaimer" data-l="ru">работы с пометкой spec сделаны по собственной инициативе.
+    названия и знаки брендов принадлежат их владельцам и не означают заказа или одобрения.</span>
+  <span class="sp">ai-content / boos_news</span>
+</footer>
+
+<dialog class="lb" id="lb">
+  <div class="lb-inner">
+    <video id="lbv" controls playsinline></video>
+    <div class="lb-bar">
+      <b id="lbbrand"></b><span id="lbmeta" class="sb-dim"></span>
+      <button type="button" id="lbclose">close ✕</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ---------------- data ---------------- */
+/* на узких экранах и при экономии трафика берём лёгкие версии:
+   8 МБ на все ролики вместо 27 */
+const MOBILE = (innerWidth < 760) ||
+  (navigator.connection && navigator.connection.saveData) || false;
+const V = f => "media/web/" + (MOBILE ? "m/" : "") + f + ".mp4";
+
+const FILMS = [
+  { f:"yuliawave", brand:"YULIAWAVE", client:true,
+    en:"Night, a car, a city. Shot as cinema, cut to 3:2.",
+    ru:"Ночь, машина, город. Снято как кино, кадр 3:2.",
+    dur:"0:24", tech:"1080×720 · 24 fps" },
+  { f:"sashaostrov", brand:"mama razreshila", client:true,
+    en:"Nine looks on a carpet, shot from above. Pick your style.",
+    ru:"Девять образов на ковре, съёмка сверху. Выбери свой стиль.",
+    dur:"0:18", tech:"720×1280 · 30 fps" },
+  { f:"betterus", brand:"BETTER.US",
+    en:"“The first system of upcycling technologies”. A whole world built around one idea.",
+    ru:"«Первая система апсайклинг-технологий». Целый мир, построенный вокруг одной идеи.",
+    dur:"0:15", tech:"1080×1920 · 24 fps" },
+  { f:"annuko", brand:"ANNUKO",
+    en:"Mirror selfies in eight different worlds. One character holds all of them.",
+    ru:"Зеркальные селфи в восьми разных мирах. Один персонаж держит их все.",
+    dur:"0:19", tech:"1078×1920 · 30 fps" },
+  { f:"lado", brand:"Lado Bokuchava",
+    en:"Interiors, tapestry, symmetry. Here the architecture does the work.",
+    ru:"Интерьеры, гобелен, симметрия. Здесь работает архитектура.",
+    dur:"0:25", tech:"1068×1920 · 30 fps" },
+  { f:"tkay", brand:"TKAY",
+    en:"Night market, a crowd, choreography. A music film.",
+    ru:"Ночной рынок, толпа, хореография. Музыкальный фильм.",
+    dur:"0:26", tech:"720×1280 · 30 fps" },
+  { f:"film-541", brand:"One Call", brandRu:"Один звонок",
+    en:"The call, the bus, the water. A film of my own, start to finish.",
+    ru:"Звонок, автобус, вода. Собственный фильм от начала до конца.",
+    dur:"0:31", tech:"1068×1920 · 30 fps" }
+];
+
+/* slug, brand, genre en, genre ru, en, ru, aspect, true = commissioned */
+const STILLS = [
+  ["jjaleks-01", "jjaleks",         "campaign","кампания",
+   "a payphone on a desert road","таксофон на пустынной дороге", 0.75, true],
+  ["asya-04",    "asya semyonova",  "editorial","эдиториал",
+   "the yard, a sofa, a cigarette","двор, диван, сигарета", 1.64, true],
+  ["kesler-02",  "kesler ceramics", "still life","предметка",
+   "ceramics, no model","керамика без модели", 0.75, false],
+  ["munique-02", "munique",         "art direction","арт-дирекшн",
+   "a chequerboard floor","шахматный пол", 0.81, false],
+  ["berta-01",   "berta line",      "lingerie","бельё",
+   "lace, shot from above","кружево, съёмка сверху", 0.75, false],
+  ["asya-02",    "asya semyonova",  "editorial","эдиториал",
+   "risk management, on the sofa","risk management, на диване", 0.81, true],
+  ["symptom-01", "symptom jewelry", "jewellery","украшения",
+   "a ring and a dandelion","кольцо и одуванчик", 0.75, false],
+  ["kesler-01",  "kesler ceramics", "still life","предметка",
+   "a horse at the breakfast table","лошадь за завтраком", 0.75, false],
+  ["asya-05",    "asya semyonova",  "campaign","кампания",
+   "two frames at the same door","два кадра у одной двери", 1.66, true],
+  ["munique-01", "munique",         "art direction","арт-дирекшн",
+   "a girl inside the machine","девушка внутри машины", 0.81, false],
+  ["jjaleks-02", "jjaleks",         "lookbook","лукбук",
+   "leather, denim, a wall","кожа, деним, стена", 0.75, true],
+  ["berta-02",   "berta line",      "lingerie","бельё",
+   "two frames, one shoot","два кадра, одна съёмка", 0.76, false],
+  ["symptom-02", "symptom jewelry", "jewellery","украшения",
+   "an ear, an arm, a stone","ухо, рука, камень", 0.75, false],
+  ["asya-01",    "asya semyonova",  "art direction","арт-дирекшн",
+   "painted roses behind her","расписные розы за спиной", 0.75, true]
+];
+
+const CLIENTS = ["YULIAWAVE","MUTED","asya semyonova","SASHA OSTROV","DROP THE BAG",
+  "concept market","mama razreshila","ploer","jjaleks","SO-SIN","VNACHALE","Mötse production"];
+
+/* prices in roubles; dollars are the same number at the CBR rate 1 USD = 83.80 RUB (9 dec 2026) */
+const RATES = [
+  { en:"Concept, no production", ru:"Концепт без продакшна",
+    rub_ru:"10 000 ₽", usd:"$450",
+    inc_en:["the brief read against the brand and the garment",
+            "a reference board: the world, the light, the textures",
+            "the character and the styling written down",
+            "a shot list or a storyboard",
+            "the prompts and the scheme to shoot it by",
+            "two rounds of notes",
+            "final images and video are not included"],
+    inc_ru:["разбор заполненного брифа под бренд и вещь",
+            "референс-борд: мир, свет, фактуры",
+            "описанный персонаж и стайлинг",
+            "список кадров или раскадровка",
+            "промпты и схема, по которой это снимается",
+            "два круга правок",
+            "финальные фото и видео сюда не входят"] },
+
+  { en:"Conceptual still", ru:"Концептуальный кадр",
+    rub_ru:"от 3 000 ₽ за кадр", usd:"from $280 / frame",
+    inc_en:["1 frame $280, 3 frames $700, 8 frames $1,600",
+            "generation from the approved concept",
+            "one character and one world across the whole set",
+            "retouch: hands, seams, logos, the weave of the fabric",
+            "delivery in your format and crop, up to 4K",
+            "two rounds of notes on the set"],
+    inc_ru:["1 кадр 3 000 ₽, 3 кадра 8 000 ₽, 8 кадров 19 000 ₽",
+            "генерация по утверждённому концепту",
+            "один персонаж и один мир на всю серию",
+            "ретушь: руки, швы, логотипы, плетение ткани",
+            "выдача в вашем формате и кадрировании, до 4K",
+            "два круга правок на серию"] },
+
+  { en:"Teaser reel, up to 15 sec", ru:"Тизер-рилс до 15 секунд",
+    rub_ru:"2 000 ₽ за секунду", usd:"$130 / sec",
+    inc_en:["a script of three to five shots, vertical 9:16",
+            "generation, upscale, edit, grade",
+            "music and sound design",
+            "type on screen, a cut with captions and one without",
+            "two rounds of notes"],
+    inc_ru:["сценарий на три–пять кадров, вертикаль 9:16",
+            "генерация, апскейл, монтаж, цвет",
+            "музыка и шумовое оформление",
+            "титры в кадре, версия с субтитрами и без",
+            "два круга правок"] },
+
+  { en:"Campaign film, 16 to 45 sec", ru:"Рекламный ролик, 16–45 секунд",
+    rub_ru:"1 700 ₽ за секунду", usd:"$110 / sec",
+    inc_en:["script and storyboard",
+            "one character that holds through the whole film",
+            "generation, upscale, edit, grade, sound",
+            "vertical 9:16 plus 1:1 and 16:9 cutdowns",
+            "two rounds of notes"],
+    inc_ru:["сценарий и раскадровка",
+            "персонаж, который держится весь ролик",
+            "генерация, апскейл, монтаж, цвет, звук",
+            "вертикаль 9:16 плюс обрезка 1:1 и 16:9",
+            "два круга правок"] },
+
+  { en:"Full campaign", ru:"Кампания целиком", total:true,
+    rub_ru:"105 000 ₽", usd:"from $7,000",
+    inc_en:["the concept",
+            "a film up to 45 seconds",
+            "a teaser cut out of that film",
+            "eight stills from the same world",
+            "two rounds of notes on the project",
+            "piece by piece this comes to about $8,950, so the package saves you a fifth: the character and the world get built once and then reused"],
+    inc_ru:["концепт",
+            "ролик до 45 секунд",
+            "тизер, собранный из этого же ролика",
+            "восемь кадров из того же мира",
+            "два круга правок на проект",
+            "по отдельности это 140 500 ₽, то есть пакет дешевле на четверть: персонаж и мир выводятся один раз и дальше переиспользуются"] }
+];
+
+
+/* ---------------- render ---------------- */
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bi = (en, ru, tag="span") =>
+  `<${tag} data-l="en">${esc(en)}</${tag}><${tag} data-l="ru">${esc(ru)}</${tag}>`;
+
+document.getElementById("filmgrid").innerHTML = FILMS.slice(1).map((v, n) => `
+  <figure class="film">
+    <div class="frame" style="background-image:url('media/web/${v.f}.jpg')">
+      <video src="${V(v.f)}" poster="media/web/${v.f}.jpg"
+             muted loop playsinline autoplay preload="metadata"></video>
+      <span class="spec">${esc(v.tech)}</span>
+      <button class="open" type="button" data-i="${n + 1}">${esc(v.brand)}</button>
+    </div>
+    <figcaption class="meta">
+      <span class="brand">${v.brandRu ? bi(v.brand, v.brandRu) : esc(v.brand)}</span>
+      <span class="chip${v.client ? " client" : ""}">${v.client ? "client" : "spec"}</span>
+      <span class="tc">${esc(v.dur)}</span>
+    </figcaption>
+  </figure>`).join("");
+
+document.getElementById("stillgrid").innerHTML =
+  STILLS.map(([f,label,gen_en,gen_ru,en,ru,ar,client],i) => `
+  <figure class="still" data-ar="${ar}" style="aspect-ratio:${ar}" tabindex="0">
+    <img src="media/web/${f}.jpg" loading="${i < 6 ? "eager" : "lazy"}"
+         alt="${esc(en)}, ${esc(label)}, art direction by Olga Busygina">
+    <figcaption>
+      <span class="id">${esc(label)}</span>
+      <span class="chip${client ? " client" : ""}">${client ? "client" : "spec"}</span>
+    </figcaption>
+  </figure>`).join("");
+
+/* justified rows: every row fills the width exactly, nothing is cropped,
+   and the row height is chosen so the last row is never left with one lonely frame */
+function layoutStills(){
+  const grid = document.getElementById("stillgrid");
+  if (!grid) return;
+  const W = Math.floor(grid.getBoundingClientRect().width) - 1, GAP = 8;
+  if (W < 100) return;
+  const tiles = [...grid.children];
+  const ars = tiles.map(f => parseFloat(f.dataset.ar));
+  const desired = W < 560 ? 230 : W < 900 ? 290 : 340;
+
+  const pack = target => {
+    const rows = []; let row = [], sum = 0;
+    ars.forEach((ar, i) => {
+      row.push(i); sum += ar;
+      if ((W - GAP * (row.length - 1)) / sum <= target){ rows.push(row); row = []; sum = 0; }
+    });
+    if (row.length) rows.push(row);
+    return rows;
+  };
+  const rowHeight = row => (W - GAP * (row.length - 1)) / row.reduce((s,i) => s + ars[i], 0);
+
+  let best = null;
+  for (let t = Math.round(desired * 0.7); t <= Math.round(desired * 1.4); t += 5){
+    const rows = pack(t);
+    if (!rows.length) continue;
+    const last = rows[rows.length - 1];
+    const lastH = rowHeight(last);
+    const penalty = (last.length < 2 ? 4000 : 0) + (lastH > desired * 1.5 ? 2000 : 0);
+    const score = penalty + Math.abs(t - desired) + Math.abs(lastH - desired) * 0.5;
+    if (!best || score < best.score) best = { score, rows };
+  }
+
+  best.rows.forEach(row => {
+    const h = Math.round(rowHeight(row));
+    const avail = W - GAP * (row.length - 1);
+    let used = 0;
+    row.forEach((idx, i) => {
+      const w = i === row.length - 1 ? avail - used : Math.round(h * ars[idx]);
+      used += w;
+      tiles[idx].style.width = w + "px";
+      tiles[idx].style.height = h + "px";
+    });
+  });
+}
+function runLayout(){ try { layoutStills(); } catch (e) {} }
+runLayout();
+requestAnimationFrame(runLayout);
+addEventListener("resize", runLayout);
+addEventListener("load", runLayout);
+if (document.fonts) document.fonts.ready.then(runLayout);
+if (window.ResizeObserver){
+  new ResizeObserver(runLayout).observe(document.getElementById("stillgrid"));
+}
+
+document.getElementById("clientlist").innerHTML = CLIENTS.map((c,i) =>
+  `<li><span>${String(i+1).padStart(2,"0")}</span>${esc(c)}</li>`).join("");
+
+document.getElementById("servicelist").innerHTML = RATES.map(v => `
+  <div class="service${v.total ? " total" : ""}">
+    <div class="service-head">
+      <span class="service-name">${bi(v.en, v.ru)}</span>
+      <span class="service-price"><b>${bi(v.usd, v.rub_ru)}</b></span>
+    </div>
+    <ul class="service-inc">
+      ${v.inc_en.map((x,i) => `<li>${bi(x, v.inc_ru[i])}</li>`).join("")}
+    </ul>
+  </div>`).join("");
+
+/* ---------------- language ---------------- */
+function setLang(l){
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-set-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+  try { localStorage.setItem("boos_lang", l); } catch (e) {}
+  if (typeof layoutStills === "function") layoutStills();
+}
+document.querySelectorAll("[data-set-lang]").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.setLang)));
+let startLang = "en";
+try {
+  const saved = localStorage.getItem("boos_lang");
+  if (saved === "en" || saved === "ru") startLang = saved;
+  else if ((navigator.language || "").toLowerCase().startsWith("ru")) startLang = "ru";
+} catch (e) {}
+setLang(startLang);
+
+/* ---------------- clock + coords ---------------- */
+const clock = document.getElementById("clock");
+setInterval(() => {
+  clock.textContent = new Date().toTimeString().slice(0,8);
+}, 1000);
+clock.textContent = new Date().toTimeString().slice(0,8);
+
+const coords = document.getElementById("coords");
+addEventListener("pointermove", e => {
+  coords.textContent = "x" + String(Math.round(e.clientX)).padStart(3,"0")
+                     + " y" + String(Math.round(e.clientY)).padStart(3,"0");
+}, { passive:true });
+
+/* ---------------- play only what is on screen ---------------- */
+const ff = document.getElementById("featframe");
+const fv = document.getElementById("featvideo");
+if (fv) fv.src = V("yuliawave");
+
+const vids = [...document.querySelectorAll(".film video")];
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+if (TOUCH) vids.forEach(v => v.removeAttribute("autoplay"));
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries){
+      const v = en.target;
+      if (en.isIntersecting && !TOUCH){ v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { rootMargin:"120px 0px", threshold:.2 });
+  vids.forEach(v => io.observe(v));
+} else {
+  if (!TOUCH) vids.forEach(v => { v.play().catch(() => {}); });
+}
+
+/* ---------------- lightbox ---------------- */
+const lb = document.getElementById("lb"), lbv = document.getElementById("lbv");
+document.getElementById("filmgrid").addEventListener("click", e => {
+  const b = e.target.closest("button.open");
+  if (!b) return;
+  const v = FILMS[+b.dataset.i];
+  lbv.src = V(v.f);
+  lbv.poster = "media/web/" + v.f + ".jpg";
+  document.getElementById("lbbrand").textContent =
+    (document.documentElement.getAttribute("data-lang") === "ru" && v.brandRu) ? v.brandRu : v.brand;
+  document.getElementById("lbmeta").textContent = v.tech + " · " + v.dur;
+  lb.showModal();
+  lbv.play().catch(() => {});
+  b.closest(".film").classList.add("playing");
+});
+function closeLb(){ lbv.pause(); lbv.removeAttribute("src"); lbv.load(); lb.close(); }
+document.getElementById("lbclose").addEventListener("click", closeLb);
+lb.addEventListener("close", () => { lbv.pause(); });
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+</script>
+
+</body>
+</html>
