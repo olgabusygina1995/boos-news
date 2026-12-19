@@ -912,23 +912,39 @@ addEventListener("pointermove", e => {
                      + " y" + String(Math.round(e.clientY)).padStart(3,"0");
 }, { passive:true });
 
-/* ---------------- play only what is on screen ---------------- */
-const ff = document.getElementById("featframe");
-const fv = document.getElementById("featvideo");
-if (fv) fv.src = V("yuliawave");
-
+/* ---------------- воспроизведение ----------------
+   телефон не вытягивает семь роликов разом: у iOS ограничено число
+   одновременно декодируемых видео, лишние зависают. поэтому на узких
+   экранах играет только самый заметный ролик, остальные на паузе. */
 const vids = [...document.querySelectorAll(".film video")];
+/* сколько роликов играет одновременно: на телефоне сетка в две колонки,
+   поэтому два, иначе соседний в паре выглядит зависшим. больше iOS не тянет */
+const MAX_PLAYING = (matchMedia("(pointer: coarse)").matches || innerWidth < 900) ? 2 : 99;
+
 if ("IntersectionObserver" in window){
-  const io = new IntersectionObserver(entries => {
-    for (const en of entries){
-      const v = en.target;
-      if (en.isIntersecting){ v.play().catch(() => {}); }
-      else v.pause();
+  const seen = new Map(vids.map(v => [v, 0]));
+
+  const apply = () => {
+    const ranked = [...seen.entries()]
+      .filter(([, r]) => r > 0.15)
+      .sort((x, y) => y[1] - x[1])
+      .slice(0, MAX_PLAYING)
+      .map(([v]) => v);
+    for (const v of vids){
+      if (ranked.includes(v)){ if (v.paused) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
     }
-  }, { rootMargin:"120px 0px", threshold:.2 });
+  };
+
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
+    apply();
+  }, { threshold: [0, 0.15, 0.3, 0.5, 0.75, 0.95] });
+
   vids.forEach(v => io.observe(v));
+  addEventListener("pageshow", apply);
 } else {
-  vids.forEach(v => { v.play().catch(() => {}); });
+  vids.forEach(v => v.play().catch(() => {}));
 }
 
 /* ---------------- lightbox ---------------- */
